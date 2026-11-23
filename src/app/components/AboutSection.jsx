@@ -103,7 +103,7 @@ const AboutSection = ({ content, direction }) => {
           height={600}
           sizes="(min-width: 768px) 50vw, 100vw"
           alt={content.imageAlt}
-          className="rounded-lg"
+          className="portfolio-scroll-reveal rounded-lg"
           loading="lazy"
         />
         <div className={`mt-4 md:mt-0 ${textAlignClass} flex flex-col h-full`}>

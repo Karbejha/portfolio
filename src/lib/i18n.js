@@ -1042,6 +1042,7 @@ export const dictionaries = {
         description:
           "These projects highlight the kind of systems I enjoy building: operationally important, data-heavy, and designed for real users.",
         viewDetails: "View project details",
+        browseAll: "Browse all projects",
       },
       details: {
         backToPortfolio: "Back to portfolio",
@@ -1252,6 +1253,7 @@ export const dictionaries = {
         description:
           "تعكس هذه المشاريع نوع الأنظمة التي أحب بناءها: منتجات مهمة تشغيلياً، تعتمد على البيانات، ومصممة لمستخدمين حقيقيين.",
         viewDetails: "عرض تفاصيل المشروع",
+        browseAll: "تصفّح كل المشاريع",
       },
       details: {
         backToPortfolio: "العودة إلى معرض الأعمال",
@@ -1466,6 +1468,7 @@ export const dictionaries = {
         description:
           "Bu projeler; operasyonel olarak önemli, veri odaklı ve gerçek kullanıcılar için tasarlanan sistemleri nasıl geliştirdiğimi gösterir.",
         viewDetails: "Proje ayrıntılarını görüntüle",
+        browseAll: "Tüm projelere göz at",
       },
       details: {
         backToPortfolio: "Portföye dön",

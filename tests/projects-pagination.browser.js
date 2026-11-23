@@ -44,10 +44,16 @@ async (page) => {
           `${locale.path} should not fall back to English project copy`,
         );
       }
+      const metrics = page.locator("[data-metric-value]");
       assert(
-        JSON.stringify(await page.locator("[data-metric-value]").allTextContents()) ===
-          JSON.stringify(["20+", "6+"]),
+        JSON.stringify(await metrics.allTextContents()) === JSON.stringify(["20+", "6+"]),
         "Achievement metrics render their real values",
+      );
+      assert(
+        await metrics.evaluateAll(([first, second]) =>
+          Math.abs(first.getBoundingClientRect().top - second.getBoundingClientRect().top) < 1,
+        ),
+        "Achievement metrics share a compact row",
       );
       assert(
         await page.evaluate(
@@ -56,13 +62,13 @@ async (page) => {
         "The page fits the viewport without horizontal overflow",
       );
       assert(
-        await page.locator("[data-featured-projects] > ul > li").count() === 2,
+        await page.locator("[data-featured-projects] .project-story").count() === 2,
         "The selected work section contains the two featured projects",
       );
-      const projectBasePath = locale.path === "/" ? "/" : locale.path;
+      const caseStudyLinks = page.locator("[data-featured-projects] .project-story a[href]");
       assert(
-        await page.locator("[data-featured-projects] a").nth(0).getAttribute("href") === `${projectBasePath}projects/mpais/`
-          && await page.locator("[data-featured-projects] a").nth(1).getAttribute("href") === `${projectBasePath}projects/ea400/`,
+        await caseStudyLinks.nth(0).getAttribute("href") === `${locale.path}projects/mpais/`
+          && await caseStudyLinks.nth(1).getAttribute("href") === `${locale.path}projects/ea400/`,
         "Featured projects link to their localized case studies",
       );
       await checkCount(6);

@@ -16,6 +16,73 @@
   }
 }
 
+.project-story-track,
+.project-story-slide {
+  display: grid;
+  gap: 1rem;
+}
+
+.project-story-track {
+  gap: 1.5rem;
+}
+
+@media (min-width: 64rem) {
+  .project-story-slide {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3rem);
+  }
+}
+
+@media (min-width: 64rem) and (min-height: 42rem) and (prefers-reduced-motion: no-preference) {
+  @supports (view-timeline-name: --project-story) and (view-timeline-inset: 6.5rem calc(100% - 6.5rem - 1px)) and (animation-timeline: --project-story) and (animation-range: contain 0px contain 16rem) {
+    .project-story--pinned {
+      --project-story-inset: 6.5rem;
+      --project-story-distance: clamp(16rem, 45svh, 30rem);
+      view-timeline-name: --project-story;
+      /* Start the timeline when the story reaches the sticky inset. */
+      view-timeline-inset: var(--project-story-inset) calc(100% - var(--project-story-inset) - 1px);
+    }
+
+    .project-story--pinned::after {
+      content: "";
+      display: block;
+      block-size: var(--project-story-distance);
+    }
+
+    .project-story--pinned .project-story-stage {
+      position: sticky;
+      inset-block-start: var(--project-story-inset);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-block-size: calc(100svh - var(--project-story-inset) - 1.5rem);
+    }
+
+    .project-story--pinned .project-story-viewport {
+      overflow: clip;
+    }
+
+    .project-story--pinned .project-story-track {
+      grid-auto-flow: column;
+      grid-auto-columns: 100%;
+      gap: 0;
+      animation: project-story-slide 1ms linear both;
+      animation-timeline: --project-story;
+      animation-range: contain 0px contain var(--project-story-distance);
+    }
+
+    .project-story--pinned .project-story-frame {
+      max-block-size: 44vh;
+    }
+
+    @keyframes project-story-slide {
+      from { transform: translateX(0); }
+      to { transform: translateX(var(--project-story-shift)); }
+    }
+  }
+}
+
 body {
   font-family: var(--font-inter), system-ui, sans-serif;
   color: rgb(var(--foreground-rgb));
@@ -33,4 +100,48 @@ pre,
 .tech-tag,
 .skill-badge {
   font-family: var(--font-mono), monospace;
+}
+
+.portfolio-scroll-progress {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll(root block)) {
+    .portfolio-scroll-progress {
+      display: block;
+      transform-origin: left center;
+      animation: portfolio-scroll-progress 1ms linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    .portfolio-scroll-progress:dir(rtl) {
+      transform-origin: right center;
+    }
+
+    @keyframes portfolio-scroll-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+  }
+
+  @supports (animation-timeline: view(block)) and (animation-range: entry 0% entry 35%) {
+    .portfolio-scroll-reveal:not(:focus-within) {
+      animation: portfolio-scroll-reveal 1ms ease-out both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 35%;
+    }
+
+    @keyframes portfolio-scroll-reveal {
+      from {
+        opacity: 0.82;
+        transform: translateY(0.75rem);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
 }

@@ -102,7 +102,7 @@ const ProjectCard = ({
   return (
     <article className="flex h-full flex-col">
       <div
-        className={`h-52 md:h-72 rounded-t-xl relative group overflow-hidden ${
+        className={`portfolio-scroll-reveal h-52 md:h-72 rounded-t-xl relative group overflow-hidden ${
           imageBackground === "light" ? "bg-white" : "bg-[#181818]"
         }`}
       >

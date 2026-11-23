@@ -6,7 +6,7 @@ const ExperienceSection = ({ content, direction }) => {
   return (
     <section
       id="experience"
-      className="py-8 text-white sm:py-16"
+      className="scroll-mt-16 pb-8 pt-6 text-white sm:pb-16 sm:pt-8"
       aria-labelledby="experience-heading"
     >
       <div className="rounded-2xl border border-[#33353F] bg-[#181818]/60 px-5 py-6 sm:px-8 sm:py-8 xl:px-12">
@@ -26,7 +26,7 @@ const ExperienceSection = ({ content, direction }) => {
           {content.items.map((item) => (
             <article
               key={item.title}
-              className={`rounded-xl border border-white/10 bg-[#121212] p-4 ${textAlignClass}`}
+              className={`portfolio-scroll-reveal rounded-xl border border-white/10 bg-[#121212] p-4 ${textAlignClass}`}
             >
               <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                 <div>

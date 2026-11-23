@@ -4,27 +4,27 @@ import React from "react";
 const AchievementsSection = ({ content }) => {
   return (
     <section
-      className="py-8 px-4 xl:gap-16 sm:py-16 xl:px-16"
+      className="mt-6 flex justify-center sm:mt-8 sm:justify-start"
       aria-label={content.ariaLabel}
     >
-      <div className="sm:border-[#33353F] sm:border rounded-md py-8 px-16 flex flex-col sm:flex-row items-center justify-between">
+      <ul role="list" className="grid max-w-full grid-cols-2 rounded-xl border border-white/10 bg-[#181818]/60">
         {content.items.map((achievement) => (
-          <div
+          <li
             key={achievement.metric}
-            className="flex flex-col items-center justify-center mx-4 my-4 sm:my-0"
+            className="min-w-0 border-s border-white/10 px-3 py-2.5 text-center first:border-s-0 sm:px-6 sm:py-3"
           >
-            <h2
-              className="text-white text-4xl font-bold flex flex-row"
+            <p
+              className="text-2xl font-semibold leading-none text-white sm:text-3xl"
               dir="ltr"
               data-metric-value={`${achievement.value}${achievement.postfix}`}
             >
               {achievement.value}
               {achievement.postfix}
-            </h2>
-            <p className="text-[#ADB7BE] text-base">{achievement.metric}</p>
-          </div>
+            </p>
+            <p className="mt-1 text-xs text-[#ADB7BE] sm:text-sm">{achievement.metric}</p>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 };
