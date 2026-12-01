@@ -1,3 +1,4 @@
+import "./portfolio-motion.css";
 import HeroSection from "./HeroSection";
 import Navbar from "./Navbar";
 import AboutSection from "./AboutSection";
@@ -8,6 +9,7 @@ import Footer from "./Footer";
 import AchievementsSection from "./AchievementsSection";
 import ExperienceSection from "./ExperienceSection";
 import ReloadScrollPosition from "./ReloadScrollPosition";
+import ScrollRevealFallback from "./ScrollRevealFallback";
 import { getDictionary, getFeaturedProjects, getLocaleSettings } from "../../lib/i18n";
 
 export default function PortfolioPage({ locale }) {
@@ -17,6 +19,7 @@ export default function PortfolioPage({ locale }) {
   return (
     <>
       <ReloadScrollPosition />
+      <ScrollRevealFallback />
       <a
         href="#main-content"
         className="absolute left-4 top-4 z-[100] -translate-y-20 rounded-md bg-white px-4 py-2 text-sm font-semibold text-black transition-transform focus-visible:translate-y-0"
@@ -29,35 +32,35 @@ export default function PortfolioPage({ locale }) {
       />
       <main
         id="main-content"
-        className="flex min-h-screen flex-col overflow-x-clip bg-[#121212]"
+        className="portfolio flex min-h-screen flex-col overflow-x-clip bg-[#121212]"
       >
-      <Navbar
-        locale={locale}
-        nav={dictionary.nav}
-        direction={settings.direction}
-      />
-      <div className="container mt-24 mx-auto px-6 py-4 sm:px-12">
-        <HeroSection
+        <Navbar
           locale={locale}
-          content={dictionary.hero}
+          nav={dictionary.nav}
           direction={settings.direction}
         />
-        <AchievementsSection content={dictionary.achievements} />
-        <ExperienceSection
-          content={dictionary.experience}
-          direction={settings.direction}
-        />
-        <AboutSection content={dictionary.about} direction={settings.direction} />
-        <ProjectsSection content={dictionary.projects}>
-          <FeaturedProjects
-            content={dictionary.projects.featured}
-            projects={getFeaturedProjects(locale)}
+        <div className="container mt-24 mx-auto px-6 py-4 sm:px-12">
+          <HeroSection
             locale={locale}
+            content={dictionary.hero}
+            direction={settings.direction}
           />
-        </ProjectsSection>
-        <EmailSection content={dictionary.contact} />
-      </div>
-      <Footer locale={locale} content={dictionary.footer} />
+          <AchievementsSection content={dictionary.achievements} />
+          <ExperienceSection
+            content={dictionary.experience}
+            direction={settings.direction}
+          />
+          <AboutSection content={dictionary.about} direction={settings.direction} />
+          <ProjectsSection content={dictionary.projects}>
+            <FeaturedProjects
+              content={dictionary.projects.featured}
+              projects={getFeaturedProjects(locale)}
+              locale={locale}
+            />
+          </ProjectsSection>
+          <EmailSection content={dictionary.contact} />
+        </div>
+        <Footer locale={locale} content={dictionary.footer} />
       </main>
     </>
   );

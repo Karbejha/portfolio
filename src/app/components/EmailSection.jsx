@@ -13,28 +13,30 @@ const EmailSection = ({ content }) => {
   return (
     <section
       id="contact"
-      className="grid md:grid-cols-2 my-12 md:my-12 py-24 gap-4 relative"
+      className="grid scroll-mt-20 md:grid-cols-2 my-12 md:my-12 py-24 gap-4 relative"
       aria-labelledby="contact-heading"
     >
       <div
         aria-hidden="true"
-        className="bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary-900 to-transparent rounded-full h-80 w-80 z-0 blur-lg absolute top-3/4 -left-4 transform -translate-x-1/2 -translate-1/2"
+        className="portfolio-contact-glow pointer-events-none absolute start-0 top-3/4 z-0 h-80 w-80 rounded-full bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary-900 to-transparent blur-lg"
       />
       <div className="z-10">
-        <h2 id="contact-heading" className="text-xl font-bold text-white my-2">
+        <h2 id="contact-heading" data-reveal="text" className="portfolio-scroll-reveal text-xl font-bold text-white my-2">
           {content.heading}
         </h2>
-        <p className="text-[#ADB7BE] mb-4 max-w-md">
+        <p className="portfolio-scroll-reveal text-[#ADB7BE] mb-4 max-w-md" style={{ "--reveal-order": 1 }}>
           {content.description}
         </p>
         <Link
           href={`mailto:${siteConfig.author.email}`}
-          className="mb-4 inline-flex text-sm text-primary-300 underline underline-offset-4 hover:text-white"
+          data-reveal="control"
+          className="portfolio-scroll-reveal mb-4 inline-flex text-sm text-primary-300 underline underline-offset-4 hover:text-white"
+          style={{ "--reveal-order": 2 }}
           aria-label={content.emailLinkLabel}
         >
           {siteConfig.author.email}
         </Link>
-        <div className="socials flex flex-row gap-2">
+        <div className="portfolio-scroll-reveal socials flex flex-row gap-2" data-reveal="control" style={{ "--reveal-order": 3 }}>
           <Link
             href={siteConfig.links.github}
             target="_blank"
@@ -62,7 +64,7 @@ const EmailSection = ({ content }) => {
           </p>
         ) : (
           <form className="flex flex-col" onSubmit={handleSubmit}>
-            <div className="mb-6">
+            <div className="portfolio-scroll-reveal mb-6" data-reveal="control">
               <label htmlFor="name" className="text-white block text-sm mb-2 font-medium">
                 {content.nameLabel}
               </label>
@@ -76,7 +78,7 @@ const EmailSection = ({ content }) => {
                 placeholder={content.namePlaceholder}
               />
             </div>
-            <div className="mb-6">
+            <div className="portfolio-scroll-reveal mb-6" data-reveal="control" style={{ "--reveal-order": 1 }}>
               <label htmlFor="email" className="text-white block mb-2 text-xl font-medium">
                 {content.emailLabel}
               </label>
@@ -95,7 +97,7 @@ const EmailSection = ({ content }) => {
                 errors={state.errors}
               />
             </div>
-            <div className="mb-6">
+            <div className="portfolio-scroll-reveal mb-6" data-reveal="control" style={{ "--reveal-order": 2 }}>
               <label htmlFor="subject" className="text-white block text-sm mb-2 font-medium">
                 {content.subjectLabel}
               </label>
@@ -110,7 +112,7 @@ const EmailSection = ({ content }) => {
                 placeholder={content.subjectPlaceholder}
               />
             </div>
-            <div className="mb-6">
+            <div className="portfolio-scroll-reveal mb-6" data-reveal="control" style={{ "--reveal-order": 3 }}>
               <label htmlFor="message" className="text-white block text-sm mb-2 font-medium">
                 {content.messageLabel}
               </label>
@@ -132,7 +134,9 @@ const EmailSection = ({ content }) => {
             <button
               type="submit"
               disabled={state.submitting}
-              className="bg-primary-500 hover:bg-primary-600 disabled:cursor-not-allowed disabled:opacity-70 text-white font-medium py-2.5 px-5 rounded-lg w-full"
+              data-reveal="control"
+              className="portfolio-scroll-reveal bg-primary-500 hover:bg-primary-600 disabled:cursor-not-allowed disabled:opacity-70 text-white font-medium py-2.5 px-5 rounded-lg w-full"
+              style={{ "--reveal-order": 4 }}
             >
               {state.submitting ? content.sending : content.send}
             </button>

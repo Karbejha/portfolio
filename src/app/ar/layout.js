@@ -2,7 +2,6 @@ import "../globals.css";
 import Script from "next/script";
 import localFont from "next/font/local";
 import { JetBrains_Mono } from "next/font/google";
-import MotionProvider from "../components/MotionProvider";
 import {
   getLocalizedMetadata,
   getStructuredData,
@@ -102,7 +101,7 @@ export default function ArabicRootLayout({ children }) {
             </Script>
           </>
         ) : null}
-        <MotionProvider>{children}</MotionProvider>
+        {children}
       </body>
     </html>
   );

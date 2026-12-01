@@ -47,13 +47,16 @@ async (page) => {
 
       const progress = page.locator(progressSelector);
       const experienceCard = page.locator(`#experience article${revealSelector}`).first();
+      const timeline = page.locator(".experience-timeline");
       assert(await experienceCard.count() === 1, `${path} animates experience cards`);
       assert(await page.locator(`#about img${revealSelector}`).count() === 1, `${path} animates the About image`);
-      const featuredHeading = page.locator(`[data-featured-projects] .project-story header${revealSelector}`).first();
+      const featuredHeading = page.locator(`[data-featured-projects] .project-story header ${revealSelector}`).first();
       assert(await featuredHeading.count() === 1, `${path} animates featured project headings`);
       const projectCard = page.locator("#projects-list > li:not([hidden])").first();
       assert(await projectCard.locator(revealSelector).count() === 1, `${path} animates project media`);
       assert(await projectCard.evaluate((card) => getComputedStyle(card).opacity === "1"), `${path} keeps project card content visible from the start`);
+      assert(await page.locator("#hero .portfolio-hero-enter").count() >= 6, `${path} sequences the hero content`);
+      assert(await page.locator(`#contact form > ${revealSelector}`).count() === 5, `${path} staggers the form controls`);
 
       const support = await page.evaluate(() => ({
         scroll: CSS.supports("animation-timeline", "scroll(root block)"),
@@ -87,21 +90,65 @@ async (page) => {
         });
         await page.waitForFunction((selector) => {
           const opacity = Number(getComputedStyle(document.querySelector(selector)).opacity);
-          return opacity > 0.82 && opacity < 1;
+          return opacity > 0.7 && opacity < 1;
         }, `#experience article${revealSelector}`);
-        await experienceCard.scrollIntoViewIfNeeded();
+        const partialTimeline = await timeline.evaluate((element) => {
+          const matrix = new DOMMatrixReadOnly(getComputedStyle(element, "::after").transform);
+          return Math.min(matrix.a, matrix.d);
+        });
+        assert(partialTimeline > 0 && partialTimeline < 1, `${path} links experience progress to scroll`);
+
+        await experienceCard.evaluate((element) => {
+          window.scrollBy({ top: element.getBoundingClientRect().top - innerHeight / 3, behavior: "instant" });
+        });
         await page.waitForFunction((selector) =>
           getComputedStyle(document.querySelector(selector)).opacity === "1",
         `#experience article${revealSelector}`);
       } else {
-        await checkStaticReveal(path);
+        await experienceCard.evaluate((element) => {
+          window.scrollBy({ top: element.getBoundingClientRect().top - innerHeight / 3, behavior: "instant" });
+        });
+        await page.waitForFunction((selector) =>
+          document.querySelector(selector).hasAttribute("data-revealed"),
+        `#experience article${revealSelector}`);
       }
 
       await page.emulateMedia({ reducedMotion: "reduce" });
       assert(await progress.isHidden(), `${path} hides the progress line with reduced motion`);
       await checkStaticReveal(path);
+      assert(await page.locator(".portfolio-hero-enter").evaluateAll((elements) =>
+        elements.every((element) => getComputedStyle(element).animationName === "none"),
+      ), `${path} disables hero entrance effects with reduced motion`);
+      assert(await timeline.evaluate((element) => getComputedStyle(element, "::after").content === "none"),
+        `${path} keeps the timeline rail static with reduced motion`);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${path} has no horizontal overflow`);
       results.push({ path, width, support, passed: true });
+    }
+
+    const browser = page.context().browser();
+    if (browser) {
+      const context = await browser.newContext({ javaScriptEnabled: false, reducedMotion: "reduce" });
+      try {
+        await context.route("**/*", (route) => {
+          const url = new URL(route.request().url());
+          const imageSource = url.pathname === "/_next/image" ? url.searchParams.get("url") : null;
+          const isLocal = url.origin === origin && (!imageSource || new URL(imageSource, origin).origin === origin);
+          return isLocal ? route.continue() : route.abort();
+        });
+        const staticPage = await context.newPage();
+        for (const { path } of viewports) {
+          await staticPage.goto(`${origin}${path}#projects`, { waitUntil: "domcontentloaded" });
+          await staticPage.locator("#hero h1").waitFor({ state: "visible" });
+          assert(await staticPage.locator(".project-story-step").count() === 4,
+            `${path} includes every story chapter without JavaScript`);
+          await staticPage.waitForFunction(() => {
+            const top = document.getElementById("projects").getBoundingClientRect().top;
+            return top >= 0 && top < innerHeight / 3 && scrollY > 0;
+          });
+        }
+      } finally {
+        await context.close();
+      }
     }
   } finally {
     await page.emulateMedia({ reducedMotion: null });

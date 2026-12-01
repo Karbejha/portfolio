@@ -1,0 +1,359 @@
+.portfolio {
+  --portfolio-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portfolio:dir(rtl) {
+  --portfolio-inline-direction: -1;
+}
+
+.portfolio-scroll-progress,
+.project-story-progress {
+  display: none;
+}
+
+.portfolio-tab-indicator {
+  transform-origin: left center;
+}
+
+.portfolio-tab-indicator:dir(rtl) {
+  transform-origin: right center;
+}
+
+.portfolio-contact-glow {
+  translate: calc(-50% * var(--portfolio-inline-direction, 1)) -25%;
+}
+
+.experience-timeline::before,
+.experience-timeline::after {
+  position: absolute;
+  inset-block: 1.25rem 0.75rem;
+  inset-inline-start: 0.1875rem;
+  inline-size: 1px;
+  background: #33353f;
+}
+
+.experience-timeline::before,
+.experience-timeline-entry::before {
+  content: "";
+}
+
+.experience-timeline-entry::before {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-start: -1.25rem;
+  z-index: 1;
+  inline-size: 0.4375rem;
+  block-size: 0.4375rem;
+  border-radius: 50%;
+  background: #c084fc;
+  box-shadow: 0 0 0 3px #181818;
+}
+
+.project-story-track,
+.project-story-slide {
+  display: grid;
+  gap: 1rem;
+}
+
+.project-story-track {
+  gap: 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .experience-timeline::before,
+  .experience-timeline::after {
+    inset-block: 0.1875rem auto;
+    inset-inline: 1rem;
+    inline-size: auto;
+    block-size: 1px;
+  }
+
+  .experience-timeline-entry::before {
+    inset-block-start: -1.25rem;
+    inset-inline-start: 1rem;
+  }
+
+  [data-reveal="start"] { --reveal-x: calc(-1rem * var(--portfolio-inline-direction, 1)); }
+  [data-reveal="end"] { --reveal-x: calc(1rem * var(--portfolio-inline-direction, 1)); }
+}
+
+@media (min-width: 64rem) {
+  .project-story-slide {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-scroll-reveal,
+  .portfolio-tab-enter {
+    --reveal-stagger: min(var(--reveal-order, 0), 5);
+  }
+
+  [data-reveal="text"] { --reveal-animation: portfolio-text-enter; }
+  [data-reveal="media"] { --reveal-animation: portfolio-media-enter; }
+  [data-reveal="control"] { --reveal-y: 0px; }
+
+  .portfolio-hero-enter:not(:focus-within) {
+    animation: portfolio-enter 680ms var(--portfolio-ease) var(--hero-delay, 0ms) backwards;
+    --reveal-opacity: 0.8;
+  }
+
+  .portfolio-hero-portrait img {
+    --hero-delay: 55ms;
+    --reveal-y: 0px;
+    --reveal-scale: 0.98;
+  }
+
+  .portfolio-tab-enter:not(:focus-within) {
+    animation: portfolio-enter 410ms var(--portfolio-ease) calc(var(--reveal-stagger) * 40ms) backwards;
+  }
+
+  @supports not ((animation-timeline: view(block)) and (animation-range: entry 0% entry 35%)) {
+    .portfolio .portfolio-scroll-reveal[data-revealed]:not(:focus-within) {
+      animation: var(--reveal-animation, portfolio-enter) 620ms var(--portfolio-ease)
+        calc(var(--reveal-stagger) * 45ms) backwards;
+    }
+  }
+
+  @supports (animation-timeline: scroll(root block)) {
+    .portfolio-scroll-progress {
+      display: block;
+      transform-origin: left center;
+      animation: portfolio-inline-progress 1ms linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    .portfolio-scroll-progress:dir(rtl) {
+      transform-origin: right center;
+    }
+  }
+
+  @supports (animation-timeline: view(block)) and (animation-range: entry 0% entry 35%) {
+    .portfolio .portfolio-scroll-reveal:not(:focus-within) {
+      --reveal-offset: calc(var(--reveal-stagger) * 5%);
+      animation: var(--reveal-animation, portfolio-enter) 1ms var(--portfolio-ease) backwards;
+      animation-timeline: view(block);
+      animation-range: entry var(--reveal-offset) entry calc(50% + var(--reveal-offset));
+    }
+
+    .experience-timeline {
+      view-timeline-name: --experience-timeline;
+    }
+
+    .experience-timeline::after {
+      content: "";
+      background: linear-gradient(#c084fc, #ec4899);
+      transform-origin: center top;
+      animation: portfolio-block-progress 1ms linear both;
+      animation-timeline: --experience-timeline;
+      animation-range: entry 0% entry 100%;
+    }
+
+    .portfolio-contact-glow {
+      animation: portfolio-glow 1ms linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% contain 35%;
+    }
+
+    @media (min-width: 48rem) {
+      .experience-timeline::after {
+        transform-origin: left center;
+        animation-name: portfolio-inline-progress;
+        background: linear-gradient(90deg, #c084fc, #ec4899);
+      }
+
+      .experience-timeline:dir(rtl)::after {
+        transform-origin: right center;
+        background: linear-gradient(270deg, #c084fc, #ec4899);
+      }
+    }
+
+    @media (min-width: 64rem) and (pointer: fine) {
+      .portfolio-hero {
+        view-timeline-name: --portfolio-hero;
+      }
+
+      .portfolio-hero-portrait {
+        animation: portfolio-portrait-exit 1ms linear both;
+        animation-timeline: --portfolio-hero;
+        animation-range: exit 0% exit 88%;
+      }
+
+      .portfolio-hero-copy {
+        animation: portfolio-copy-exit 1ms linear both;
+        animation-timeline: --portfolio-hero;
+        animation-range: exit 0% exit 75%;
+      }
+
+      .portfolio-about {
+        view-timeline-name: --portfolio-about;
+      }
+
+      .portfolio-about-media {
+        animation: portfolio-about-drift 1ms linear both;
+        animation-timeline: --portfolio-about;
+        animation-range: cover 12% cover 88%;
+      }
+    }
+  }
+}
+
+@media (min-width: 64rem) and (min-height: 42rem) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  @supports (view-timeline-inset: 6.5rem calc(100% - 6.5rem - 1px)) and (animation-timeline: --project-story) and (animation-range: contain 0px contain 16rem) {
+    .project-story--pinned {
+      --story-inset: 6.5rem;
+      --story-step-distance: clamp(15rem, 42svh, 25rem);
+      --story-distance: calc(var(--story-step-distance) * var(--story-transitions));
+      view-timeline-name: --project-story;
+      /* The timeline starts at the sticky edge, in the same scroll space as the added track. */
+      view-timeline-inset: var(--story-inset) calc(100% - var(--story-inset) - 1px);
+    }
+
+    .project-story--pinned::after {
+      content: "";
+      display: block;
+      block-size: var(--story-distance);
+    }
+
+    .project-story--pinned .project-story-stage {
+      position: sticky;
+      inset-block-start: var(--story-inset);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-block-size: calc(100svh - var(--story-inset) - 1.5rem);
+      background: radial-gradient(ellipse at 50% 40%, #1e1528 0%, #121212 68%);
+    }
+
+    .project-story--pinned .project-story-track {
+      gap: 0;
+    }
+
+    .project-story--pinned .project-story-slide {
+      /* Stack the chapters so native lazy loading can see every image as the stage approaches. */
+      grid-area: 1 / 1;
+      pointer-events: none;
+      --chapter-arrival: calc((var(--story-chapter) - 0.5) * var(--story-step-distance));
+      --chapter-departure: calc((var(--story-chapter) + 0.5) * var(--story-step-distance));
+      --chapter-handoff: calc(0.27 * var(--story-step-distance));
+    }
+
+    .project-story--pinned .project-story-frame {
+      max-block-size: 44svh;
+    }
+
+    .project-story--pinned .project-story-slide:not(:first-child) .project-story-frame {
+      animation: project-story-image-in 1ms linear backwards;
+      animation-timeline: --project-story;
+      animation-range:
+        contain calc(var(--chapter-arrival) - var(--chapter-handoff))
+        contain calc(var(--chapter-arrival) + var(--chapter-handoff));
+    }
+
+    .project-story--pinned:dir(rtl) {
+      --chapter-clip-right: 100%;
+      --chapter-clip-left: 0%;
+    }
+
+    .project-story--pinned .project-story-step {
+      pointer-events: auto;
+      animation: project-story-copy-in 1ms ease-out backwards, project-story-copy-out 1ms ease-in forwards;
+      animation-timeline: --project-story, --project-story;
+      animation-range:
+        contain var(--chapter-arrival) contain calc(var(--chapter-arrival) + var(--chapter-handoff)),
+        contain calc(var(--chapter-departure) - var(--chapter-handoff)) contain var(--chapter-departure);
+    }
+
+    .project-story--pinned .project-story-slide:first-child .project-story-step {
+      animation-name: none, project-story-copy-out;
+    }
+
+    .project-story--pinned .project-story-slide:last-child .project-story-step {
+      animation-name: project-story-copy-in, none;
+    }
+
+    .project-story-progress {
+      display: block;
+      block-size: 2px;
+      background: linear-gradient(90deg, #c084fc, #ec4899);
+      transform-origin: left center;
+      animation: portfolio-inline-progress 1ms linear both;
+      animation-timeline: --project-story;
+      animation-range: contain 0px contain var(--story-distance);
+    }
+
+    .project-story-progress:dir(rtl) {
+      transform-origin: right center;
+      background: linear-gradient(270deg, #c084fc, #ec4899);
+    }
+  }
+}
+
+@keyframes portfolio-enter {
+  from {
+    opacity: var(--reveal-opacity, 0.7);
+    transform: translate(var(--reveal-x, 0), var(--reveal-y, 0.875rem)) scale(var(--reveal-scale, 1));
+  }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes portfolio-text-enter {
+  from { opacity: 0.65; translate: 0 0.35em; clip-path: inset(0 -0.25em 22%); }
+  to { opacity: 1; translate: none; clip-path: inset(-0.25em); }
+}
+
+@keyframes portfolio-media-enter {
+  from { opacity: 0.72; scale: 0.98; clip-path: inset(9% 3% 6% round 0.5rem); }
+  to { opacity: 1; scale: 1; clip-path: inset(0 round 0.5rem); }
+}
+
+@keyframes portfolio-portrait-exit {
+  from { transform: none; opacity: 1; }
+  to { transform: translateY(2.5rem) scale(0.965); opacity: 0.8; }
+}
+
+@keyframes portfolio-copy-exit {
+  from { translate: none; opacity: 1; }
+  to { translate: 0 -1.2rem; opacity: 0.78; }
+}
+
+@keyframes portfolio-about-drift {
+  from { translate: 0 0.85rem; }
+  to { translate: 0 -0.85rem; }
+}
+
+@keyframes portfolio-glow {
+  from { opacity: 0.25; }
+  to { opacity: 0.8; }
+}
+
+@keyframes portfolio-inline-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes portfolio-block-progress {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes project-story-image-in {
+  from {
+    clip-path: inset(0 var(--chapter-clip-right, 0%) 0 var(--chapter-clip-left, 100%) round 0.5rem);
+    opacity: 0.25;
+    scale: 0.985;
+  }
+  to { clip-path: inset(0 round 0.5rem); opacity: 1; scale: 1; }
+}
+
+@keyframes project-story-copy-in {
+  from { opacity: 0; translate: 0 0.75rem; pointer-events: none; }
+  to { opacity: 1; translate: none; pointer-events: auto; }
+}
+
+@keyframes project-story-copy-out {
+  from { opacity: 1; translate: none; pointer-events: auto; }
+  to { opacity: 0; translate: 0 -0.75rem; pointer-events: none; }
+}

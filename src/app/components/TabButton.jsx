@@ -1,11 +1,3 @@
-import React from "react";
-import { motion } from "framer-motion";
-
-const variants = {
-  default: { width: 0 },
-  active: { width: "calc(100% - 0.75rem)" },
-};
-
 const TabButton = ({
   active,
   selectTab,
@@ -31,12 +23,9 @@ const TabButton = ({
       <span className={`me-3 font-semibold hover:text-white ${buttonClasses}`}>
         {children}
       </span>
-      <motion.div
-        layout
-        initial={{ width: 0 }}
-        animate={{ width: active ? "calc(100% - 0.75rem)" : 0 }}
-        variants={variants}
-        className="h-1 bg-primary-500 mt-2 me-3"
+      <span
+        aria-hidden="true"
+        className={`portfolio-tab-indicator me-3 mt-2 block h-1 bg-primary-500 motion-safe:transition-transform motion-safe:duration-300 ${active ? "scale-x-100" : "scale-x-0"}`}
       />
     </button>
   );

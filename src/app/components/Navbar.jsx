@@ -16,6 +16,10 @@ const Navbar = ({ locale, nav, direction }) => {
   const pathname = usePathname();
   const router = useRouter();
   const homePath = getLocalePath(locale);
+  const onHome = pathname === homePath || `${pathname}/` === homePath;
+  const sectionLinks = onHome
+    ? nav.links
+    : nav.links.map((link) => ({ ...link, path: `${homePath}${link.path}` }));
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -160,7 +164,7 @@ const Navbar = ({ locale, nav, direction }) => {
         </div>
         <div className="menu hidden md:block md:w-auto" id="navbar">
           <ul className="flex items-center gap-10 p-4 md:p-0 md:flex-row mt-0">
-            {nav.links.map((link) => (
+            {sectionLinks.map((link) => (
               <li key={link.path}>
                 <NavLink href={link.path} title={link.title} />
               </li>
@@ -253,7 +257,7 @@ const Navbar = ({ locale, nav, direction }) => {
       </div>
       {navbarOpen ? (
         <MenuOverlay
-          links={nav.links}
+          links={sectionLinks}
           onLinkClick={() => setNavbarOpen(false)}
         />
       ) : null}

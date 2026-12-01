@@ -107,7 +107,7 @@ const ImageCarousel = ({ images, alt, labels }) => {
       aria-label={alt}
     >
       {/* Image slides */}
-      <div className="relative w-full h-full overflow-hidden">
+      <div className="portfolio-scroll-reveal relative h-full w-full overflow-hidden" data-reveal="media">
         {images.map((src, index) => {
           const isLogo = src.toLowerCase().includes("logo") && !src.toLowerCase().includes("rankify");
           return (
