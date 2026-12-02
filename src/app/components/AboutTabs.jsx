@@ -8,11 +8,10 @@ function AboutTabContent({ tab }) {
   if (tab.type === "skills") {
     return (
       <ul className="space-y-2 ps-2">
-        {tab.groups.map((group, index) => (
+        {tab.groups.map((group) => (
           <li
             key={group.label}
             className="portfolio-scroll-reveal text-[#ADB7BE]"
-            style={{ "--reveal-order": index }}
           >
             <strong className="me-1 font-semibold text-primary-400">{group.label}:</strong> {group.value}
           </li>
@@ -24,8 +23,8 @@ function AboutTabContent({ tab }) {
   if (tab.type === "certificates") {
     return (
       <div className="space-y-4">
-        {tab.groups.map((group, index) => (
-          <div key={group.provider} className="portfolio-tab-enter" data-reveal="control" style={{ "--reveal-order": index }}>
+        {tab.groups.map((group) => (
+          <div key={group.provider} className="portfolio-scroll-reveal" data-reveal="control">
             <h3 className="text-pink-500">{group.provider}</h3>
             <ul className="list-disc space-y-1 ps-5 text-[#ADB7BE]">
               {group.certificates.map((certificate) => (
@@ -49,8 +48,8 @@ function AboutTabContent({ tab }) {
 
   return (
     <ul className="list-disc space-y-2 ps-5 text-[#ADB7BE]">
-      {tab.items.map((item, index) => (
-        <li key={item} className="portfolio-tab-enter" style={{ "--reveal-order": index }}>{item}</li>
+      {tab.items.map((item) => (
+        <li key={item} className="portfolio-scroll-reveal">{item}</li>
       ))}
     </ul>
   );

@@ -20,20 +20,13 @@ const AboutSection = ({ content, direction }) => {
           />
         </div>
         <div className={`mt-4 flex h-full flex-col md:mt-0 ${textAlignClass}`}>
-          <h2 id="about-heading" data-reveal="text" className="portfolio-scroll-reveal mb-4 text-4xl font-bold text-white">
-            {content.heading}
-          </h2>
-          <div className="mb-6 space-y-5 text-base text-[#ADB7BE] lg:text-lg">
-            {content.paragraphs.map((paragraph, index) => (
-              <p
-                key={paragraph}
-                className="portfolio-scroll-reveal"
-                data-reveal="end"
-                style={{ "--reveal-order": index + 1 }}
-              >
-                {paragraph}
-              </p>
-            ))}
+          <div className="portfolio-scroll-reveal mb-6">
+            <h2 id="about-heading" className="mb-4 text-4xl font-bold text-white">
+              {content.heading}
+            </h2>
+            <div className="space-y-5 text-base text-[#ADB7BE] lg:text-lg">
+              {content.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </div>
           </div>
           <AboutTabs tabs={content.tabs} label={content.detailsLabel} direction={direction} />
         </div>

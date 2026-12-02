@@ -82,6 +82,10 @@ async (page) => {
       await checkCount(11);
       assert(await more.count() === 0, "Remove the button when all projects are visible");
       assert(await cards.nth(6).evaluate((card) => card === document.activeElement), "Focus the first newly revealed project");
+      assert(await cards.nth(6).evaluate((card) => {
+        const style = getComputedStyle(card);
+        return style.opacity === "1" && style.transform === "none";
+      }), "Make the keyboard-focused project readable immediately");
       assert(JSON.stringify(await cards.locator("h3").allTextContents()) === JSON.stringify(originalTitles), "Preserve project order");
       await page.keyboard.press("Tab");
       assert(await cards.nth(6).evaluate((card) => card.contains(document.activeElement)), "Tab continues within the newly revealed card");

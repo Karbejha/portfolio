@@ -20,23 +20,21 @@ const EmailSection = ({ content }) => {
         aria-hidden="true"
         className="portfolio-contact-glow pointer-events-none absolute start-0 top-3/4 z-0 h-80 w-80 rounded-full bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary-900 to-transparent blur-lg"
       />
-      <div className="z-10">
-        <h2 id="contact-heading" data-reveal="text" className="portfolio-scroll-reveal text-xl font-bold text-white my-2">
+      <div className="portfolio-scroll-reveal z-10 self-start" data-reveal="control">
+        <h2 id="contact-heading" className="text-xl font-bold text-white my-2">
           {content.heading}
         </h2>
-        <p className="portfolio-scroll-reveal text-[#ADB7BE] mb-4 max-w-md" style={{ "--reveal-order": 1 }}>
+        <p className="text-[#ADB7BE] mb-4 max-w-md">
           {content.description}
         </p>
         <Link
           href={`mailto:${siteConfig.author.email}`}
-          data-reveal="control"
-          className="portfolio-scroll-reveal mb-4 inline-flex text-sm text-primary-300 underline underline-offset-4 hover:text-white"
-          style={{ "--reveal-order": 2 }}
+          className="mb-4 inline-flex text-sm text-primary-300 underline underline-offset-4 hover:text-white"
           aria-label={content.emailLinkLabel}
         >
           {siteConfig.author.email}
         </Link>
-        <div className="portfolio-scroll-reveal socials flex flex-row gap-2" data-reveal="control" style={{ "--reveal-order": 3 }}>
+        <div className="socials flex flex-row gap-2">
           <Link
             href={siteConfig.links.github}
             target="_blank"
@@ -78,7 +76,7 @@ const EmailSection = ({ content }) => {
                 placeholder={content.namePlaceholder}
               />
             </div>
-            <div className="portfolio-scroll-reveal mb-6" data-reveal="control" style={{ "--reveal-order": 1 }}>
+            <div className="portfolio-scroll-reveal mb-6" data-reveal="control">
               <label htmlFor="email" className="text-white block mb-2 text-xl font-medium">
                 {content.emailLabel}
               </label>
@@ -97,7 +95,7 @@ const EmailSection = ({ content }) => {
                 errors={state.errors}
               />
             </div>
-            <div className="portfolio-scroll-reveal mb-6" data-reveal="control" style={{ "--reveal-order": 2 }}>
+            <div className="portfolio-scroll-reveal mb-6" data-reveal="control">
               <label htmlFor="subject" className="text-white block text-sm mb-2 font-medium">
                 {content.subjectLabel}
               </label>
@@ -112,7 +110,7 @@ const EmailSection = ({ content }) => {
                 placeholder={content.subjectPlaceholder}
               />
             </div>
-            <div className="portfolio-scroll-reveal mb-6" data-reveal="control" style={{ "--reveal-order": 3 }}>
+            <div className="portfolio-scroll-reveal mb-6" data-reveal="control">
               <label htmlFor="message" className="text-white block text-sm mb-2 font-medium">
                 {content.messageLabel}
               </label>
@@ -136,7 +134,6 @@ const EmailSection = ({ content }) => {
               disabled={state.submitting}
               data-reveal="control"
               className="portfolio-scroll-reveal bg-primary-500 hover:bg-primary-600 disabled:cursor-not-allowed disabled:opacity-70 text-white font-medium py-2.5 px-5 rounded-lg w-full"
-              style={{ "--reveal-order": 4 }}
             >
               {state.submitting ? content.sending : content.send}
             </button>

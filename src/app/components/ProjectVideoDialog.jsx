@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 
@@ -32,7 +33,7 @@ export default function ProjectVideoDialog({ open, onClose, triggerRef, title, t
     };
   }, [open, onClose, triggerRef]);
 
-  return (
+  return createPortal(
     <MotionConfig reducedMotion="user">
       <AnimatePresence>
         {open && (
@@ -82,6 +83,7 @@ export default function ProjectVideoDialog({ open, onClose, triggerRef, title, t
           </div>
         )}
       </AnimatePresence>
-    </MotionConfig>
+    </MotionConfig>,
+    document.body,
   );
 }

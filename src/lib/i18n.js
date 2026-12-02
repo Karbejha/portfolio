@@ -193,10 +193,9 @@ const sharedProjects = [
   {
     id: 14,
     title: "SDR Mobile - Field Sales",
-    image:
-      "https://acilimsoft.com/wp-content/uploads/2022/03/sdr-mobil-logo.svg",
+    image: "/images/projects/sdrmobile/logo.png",
     images: [
-      "https://acilimsoft.com/wp-content/uploads/2022/03/sdr-mobil-logo.svg",
+      "/images/projects/sdrmobile/logo.png",
       "/images/projects/sdrmobile/1-route.png",
       "/images/projects/sdrmobile/2-charts.png",
       "/images/projects/sdrmobile/3-delivery.png",
@@ -232,9 +231,9 @@ const sharedProjects = [
   {
     id: 15,
     title: "Three-S - Field Team Management",
-    image: "https://acilimsoft.com/wp-content/uploads/2022/04/thee-s-logo.svg",
+    image: "/images/projects/threes/logo.jpg",
     images: [
-      "https://acilimsoft.com/wp-content/uploads/2022/04/thee-s-logo.svg",
+      "/images/projects/threes/logo.jpg",
       "/images/projects/threes/1-map.png",
       "/images/projects/threes/2-shelf.png",
       "/images/projects/threes/3-mobile.png",
@@ -274,9 +273,9 @@ const sharedProjects = [
   {
     id: 16,
     title: "SDR B2B - E-Commerce System",
-    image: "https://acilimsoft.com/wp-content/uploads/2023/07/sdr-b2b-logo.svg",
+    image: "/images/projects/sdrb2b/logo.jpg",
     images: [
-      "https://acilimsoft.com/wp-content/uploads/2023/07/sdr-b2b-logo.svg",
+      "/images/projects/sdrb2b/logo.jpg",
       "/images/projects/sdrb2b/1-order.png",
       "/images/projects/sdrb2b/2-templates.png",
       "/images/projects/sdrb2b/3-sync.png",

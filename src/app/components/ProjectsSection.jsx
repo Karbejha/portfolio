@@ -49,7 +49,6 @@ const ProjectsSection = ({ content, children }) => {
     >
       <h2
         id="projects-heading"
-        data-reveal="text"
         className="portfolio-scroll-reveal text-center text-3xl sm:text-4xl font-bold text-white mt-4 mb-8 md:mb-12"
       >
         {content.heading}
@@ -84,8 +83,8 @@ const ProjectsSection = ({ content, children }) => {
             hidden={index >= shownCount}
             tabIndex={-1}
             aria-label={project.title}
-            style={{ "--reveal-order": index % 3 }}
-            className="h-full scroll-mt-28 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-4 focus-visible:ring-offset-[#121212]"
+            data-reveal="row"
+            className="portfolio-scroll-reveal h-full scroll-mt-28 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-4 focus-visible:ring-offset-[#121212]"
           >
             <ProjectCard
               projectId={project.id}

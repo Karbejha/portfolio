@@ -15,14 +15,14 @@ export default function FeaturedProjects({ content, projects, locale }) {
       aria-labelledby="featured-projects-heading"
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="max-w-2xl">
-          <p className="portfolio-scroll-reveal mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary-300">
+        <div className="portfolio-scroll-reveal max-w-2xl">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary-300">
             {content.eyebrow}
           </p>
-          <h3 id="featured-projects-heading" data-reveal="text" className="portfolio-scroll-reveal text-2xl font-bold text-white sm:text-3xl">
+          <h3 id="featured-projects-heading" className="text-2xl font-bold text-white sm:text-3xl">
             {content.heading}
           </h3>
-          <p className="portfolio-scroll-reveal mt-3 leading-7 text-[#ADB7BE]" style={{ "--reveal-order": 1 }}>
+          <p className="mt-3 leading-7 text-[#ADB7BE]">
             {content.description}
           </p>
         </div>
@@ -47,7 +47,7 @@ export default function FeaturedProjects({ content, projects, locale }) {
             >
               <div className="project-story-stage rounded-xl border border-white/10 bg-[#121212]/90 p-3 sm:p-6 lg:p-8">
                 <header className="flex flex-wrap items-start justify-between gap-4">
-                  <div className="portfolio-scroll-reveal min-w-0 lg:max-w-[75%]" data-reveal="text">
+                  <div className="portfolio-scroll-reveal min-w-0 lg:max-w-[75%]">
                     <h4 className="text-xl font-semibold leading-tight text-white sm:text-2xl">
                       {project.title}
                     </h4>
@@ -69,7 +69,8 @@ export default function FeaturedProjects({ content, projects, locale }) {
                       {steps.map(({ image, imageAlt, title, description }, index) => (
                         <li
                           key={image}
-                          className="project-story-slide"
+                          className="portfolio-scroll-reveal project-story-slide"
+                          data-reveal="row"
                           dir={direction}
                           style={{ "--story-chapter": index }}
                         >
@@ -98,12 +99,11 @@ export default function FeaturedProjects({ content, projects, locale }) {
                   {canPin && (
                     <div className="project-story-progress" aria-hidden="true" />
                   )}
-                  <ul role="list" className="flex flex-wrap gap-2 border-t border-white/10 pt-4">
-                    {project.techStack.slice(0, 3).map((tech, index) => (
+                  <ul role="list" className="portfolio-scroll-reveal flex flex-wrap gap-2 border-t border-white/10 pt-4">
+                    {project.techStack.slice(0, 3).map((tech) => (
                       <li
                         key={tech}
-                        style={{ "--reveal-order": index }}
-                        className="portfolio-scroll-reveal rounded-full border border-[#33353F] px-2.5 py-1 text-xs text-slate-300"
+                        className="rounded-full border border-[#33353F] px-2.5 py-1 text-xs text-slate-300"
                       >
                         {tech}
                       </li>

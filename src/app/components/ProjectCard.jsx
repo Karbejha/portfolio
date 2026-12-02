@@ -79,8 +79,7 @@ const ProjectCard = ({
                 alt={formatLabel(labels.imageAlt)}
                 fill
                 sizes="(min-width: 768px) 30vw, (min-width: 640px) 45vw, calc(100vw - 3rem)"
-                data-reveal="media"
-                className="portfolio-scroll-reveal object-contain"
+                className="object-contain"
               />
             <div className="overlay items-center justify-center absolute top-0 left-0 w-full h-full bg-[#181818] bg-opacity-0 hidden group-hover:flex group-focus-within:flex group-hover:bg-opacity-80 group-focus-within:bg-opacity-80 transition-all duration-500">
               {hasGitUrl && (
